@@ -9,7 +9,7 @@ NarraViz reads raw documents, finds the topics worth visualising, extracts groun
 | **Lightweight (local diffusion)** | Deterministic layout templates. An LLM fills each template's content; FLUX diffusion generates every icon in one batched forward pass; then composite and text render. | Your own GPU (FLUX.1-schnell / FLUX.2-klein-9B) | Fast, local, no per-image API cost. Text is pixel-exact because it is drawn, not generated. Quality is comparable to the API path. |
 | **GPT-image-2 (API)** | An LLM designs each card (archetype, layout, style), then gpt-image-2 renders it end to end. | OpenAI-compatible API | Freer, more illustrative layouts, at per-image API cost. |
 
-Both modes share the same front half (clustering and fact extraction) and the same evaluation suite.
+Both modes share the same front half (clustering and fact extraction) and are scored by the same **[ground-truth-free evaluation suite](#evaluation-suite)**. It covers document → facts (coverage, diversity, importance, faithfulness, coherence, redundancy) and facts → image (prompt adherence, visual consistency, holistic quality, and bbox-based layout/readability).
 
 ---
 
@@ -113,7 +113,11 @@ See [`PIPELINE_AND_ICONS.md`](PIPELINE_AND_ICONS.md) for the full technical writ
 │   ├── clustering_stage/              # Stage 1
 │   ├── extraction/                    # Stage 2
 │   ├── design/                        # Mode B: layout design + gpt-image-2 rendering
-│   └── eval/                          # evaluation suite (fact_eval, eval_suite, intrinsic metrics)
+│   └── eval/                          # evaluation suite
+│         run_all.py                   #   intrinsic clustering + fact-sheet metrics
+│         combined.py                  #   one command: doc->fact + prompt->image, merged report
+│         fact_eval/                   #   6 doc->fact metrics
+│         eval_suite/                  #   LLM-judged deck eval + bbox per-card eval
 ├── fonts/                             # OpenSans, Playfair Display (+ Arial, user-supplied)
 ├── backgrounds/_blank_white.png
 └── samples/                           # showcase output from both modes
@@ -170,15 +174,76 @@ python -m infographic_pipeline.design.run_combined \
 ```
 
 ### Evaluation
+See [Evaluation suite](#evaluation-suite) below.
+
+---
+
+## Evaluation suite
+
+NarraViz evaluates the whole generation path without ground truth: from the source documents to the fact sheet, and from the fact sheet to the rendered cards. Both generation modes are scored the same way, so the lightweight and GPT-image-2 decks can be compared directly. Everything lives in [`infographic_pipeline/eval/`](infographic_pipeline/eval/).
+
+| Layer | Question | Module |
+|---|---|---|
+| Pipeline health | Are the clusters and the extracted fact sheet well formed? | `eval/run_all.py` |
+| Document → facts | Are the facts faithful, important, diverse and well ordered relative to the source? | `eval/fact_eval/` |
+| Facts/prompt → image | Does each rendered card match its spec, read well, and fit the deck? | `eval/eval_suite/` |
+
+`eval/combined.py` runs the last two layers in one command and merges them into `runs/<doc>/eval/combined_eval.json`. If a run has no fact sheet (the merged extract+design path), `derive_facts.py` first recovers one from the layout with an LLM call. That way every variant gets the same document → facts scoring.
+
+### 1. Pipeline health (`run_all`: no LLM, no ground truth)
+- **Clustering:** internal metrics such as silhouette, Davies–Bouldin, Calinski–Harabasz, and intra- vs inter-cluster similarity.
+- **Fact sheet:**
+  - fact count and how evenly facts spread across cards
+  - grounding rate (facts with valid `source_chunk_ids`)
+  - chunks per card
+  - clusters covered
+
+### 2. Document → facts (`fact_eval`: 6 metrics)
+The source is split into sentence units. Tables are linearised one row per unit with the header row prepended, so numeric facts stay groundable. Units and facts are embedded, and a sliding-window similarity lets a fact be supported by a short span of sentences rather than a single one.
+
+| Metric | What it measures | How |
+|---|---|---|
+| **Coverage** | How much of the source the fact sheet captures (recall) | Embedding coverage over source units; LLM importance-weighted recall of source claims; source-topic coverage |
+| **Diversity** | Whether each piece of source information is covered once rather than repeatedly | Embedding spread; LLM topic-spread; source-topic diversity |
+| **Importance** | Which source content matters, used to weight coverage and diversity | Importance signal over source units, giving importance-aware coverage and diversity |
+| **Faithfulness** | Whether every fact is grounded (no hallucination) | FActScore/RAGAS-style: hybrid dense + number/lexical retrieval (top-10) from **raw** source sentences → LLM judge (SUPPORTED / PARTIAL / UNSUPPORTED) with a mandatory verbatim quote. Unsupported facts are flagged first in `faithfulness_log.md`. |
+| **Coherence** | Whether the cards form a deliberate narrative rather than an interchangeable bag | Perturbation tests: card reinsertion and adjacent-swap win-rate (which also localises weak boundaries); discourse-relation labels and a transition rubric per boundary; embedding flow signals; source-order agreement |
+| **Redundancy** | Whether facts repeat each other | High-cosine fact pairs → LLM labels DUPLICATE / SUBSUMES / OVERLAPS / DISTINCT; DPP log-det volume; self-BLEU |
+
+No metric asks an LLM to "rate 1–10". Each one is objective (perturbation or retrieval), pairwise, or localised to a specific fact or boundary. See [`fact_eval/EVAL_SUITE.md`](infographic_pipeline/eval/fact_eval/EVAL_SUITE.md) for a full write-up of every method and its design rationale.
+
+### 3. Facts/prompt → image (`eval_suite`)
+**Deck-level, LLM-judged** (`card_deck_eval`, always runs):
+- **Prompt adherence:** does each card render what its spec asked for (content fidelity, layout, icons/text, relevance)?
+- **Visual consistency:** do the cards share one coherent style across the deck?
+- **BizGen holistic judge:** an overall infographic-quality rubric.
+
+**Per-card, bbox-based** (`infographic_eval`):
+- **Element detection.** A VLM grounding pass detects every text, icon, image and chart box on the card. It needs `GEMINI_API_KEY` for the Gemini detectors.
+- **Metrics computed on those boxes:**
+  - geometry: alignment, overlap, margins
+  - density
+  - readability (OCR font-size checks via tesseract)
+  - semantic reading-order flow, with optional flagged-hop overlays
+  - group cohesion
+  - rendering quality
+
+This half is skipped cleanly if tesseract or Gemini isn't available, and the LLM-judged half still runs.
+
+### Running it
 ```bash
 # quick intrinsic metrics (no ground truth, no LLM): clustering + fact sheet
 python -m infographic_pipeline.eval.run_all --run-dir runs/mydoc
 
-# full suite: doc->fact (6 metrics) + prompt->image (LLM-judged + bbox geometry)
+# full suite: doc->fact (6 metrics) + prompt->image (LLM-judged + bbox)
 python -m infographic_pipeline.eval.combined \
-    --run-dir runs/mydoc --source path/to/docs/ [--variant design|design_combined] [--skip-image] [--skip-doc]
+    --run-dir runs/mydoc --source path/to/docs/ \
+    [--variant design|design_combined] [--skip-image] [--skip-doc] [--image-model gpt-4.1]
+
+# evaluate any rendered deck directly against its layout spec
+python infographic_pipeline/eval/eval_suite/evaluate_card_deck.py \
+    runs/mydoc/design runs/mydoc/design/layout_design.json --out deck_report.json
 ```
-More detail is in [`infographic_pipeline/README.md`](infographic_pipeline/README.md), [`infographic_pipeline/eval/eval_suite/README.md`](infographic_pipeline/eval/eval_suite/README.md) and [`infographic_pipeline/eval/fact_eval/README.md`](infographic_pipeline/eval/fact_eval/README.md).
 
 ---
 

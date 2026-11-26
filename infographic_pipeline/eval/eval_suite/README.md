@@ -28,14 +28,13 @@ looks one directory up from itself, which lands here):
 ```
 LITELLM_API_KEY=...
 # or: OPENAI_API_KEY=...
+OPENAI_ENDPOINT=https://your-openai-compatible-endpoint
 # needed by scripts/detect_boxes_er.py and scripts/gemini_robotics_er.py:
 GEMINI_API_KEY=...
 ```
 
-`infographic_eval/llm_client.py` routes every text/vision LLM call through a hardcoded
-internal proxy endpoint (see `_ENDPOINT` at the top of that file). If you don't have
-network access to that proxy, point `_ENDPOINT` at your own OpenAI-compatible endpoint
-before running anything.
+`infographic_eval/llm_client.py` routes every text/vision LLM call through the
+OpenAI-compatible endpoint in `OPENAI_ENDPOINT` (set it in the same `.env`).
 
 ## 1. Get a `card_XX_boxes.json` for each card image
 
