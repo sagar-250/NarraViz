@@ -1,0 +1,16 @@
+{
+  "n_steps": 4,
+  "src_w": 1536,
+  "src_h": 1024,
+  "band_y0": 166,
+  "band_h": 239,
+  "circle_cx_px": [
+    237.5,
+    615.5,
+    952.5,
+    1289.5
+  ],
+  "circle_r_px": 56.75,
+  "icon_box_px": 114,
+  "icon_margin_frac": 0.25
+}

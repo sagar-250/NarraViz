@@ -1,0 +1,16 @@
+User's overall goal: {USER_GOAL}
+
+Card type: {CARD_TYPE}
+Card caption/context: {CAPTION}
+
+Full planner specification for this card (treat as ground truth):
+Requested layout: {REQUESTED_LAYOUT}
+Requested icon(s): {REQUESTED_ICONS}
+Requested text: {REQUESTED_TEXT}
+
+Rubric:
+{RUBRIC_BLOCK}
+
+The image attached below is the rendered card. Evaluate content fidelity as
+described above and respond with the JSON object described in your
+instructions.

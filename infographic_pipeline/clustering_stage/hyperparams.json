@@ -1,0 +1,142 @@
+{
+  "umap": {
+    "n_components": 8,
+    "n_neighbors": 15,
+    "min_dist": 0.0,
+    "metric": "cosine",
+    "random_state": 42
+  },
+  "distance_weights": {
+    "body":         0.75,
+    "neighborhood": 0.15,
+    "tfidf":        0.00,
+    "heading":      0.10,
+    "position":     0.05
+  },
+  "tfidf": {
+    "ngram_range":  [1, 2],
+    "min_df":       1,
+    "max_df":       0.90,
+    "sublinear_tf": true,
+    "stop_words":   "english"
+  },
+  "kmeans": {
+    "variants": [
+      {"k": 5},
+      {"k": 10},
+      {"k": 15},
+      {"k": 20}
+    ],
+    "max_iter": 300,
+    "n_init": 10,
+    "random_state": 42
+  },
+  "gmm": {
+    "variants": [
+      {"n_components": 5,  "covariance_type": "full"},
+      {"n_components": 10, "covariance_type": "full"},
+      {"n_components": 15, "covariance_type": "full"},
+      {"n_components": 10, "covariance_type": "tied"}
+    ],
+    "max_iter": 100,
+    "random_state": 42,
+    "reg_covar": 1e-3
+  },
+  "hdbscan": {
+    "variants": [
+      {"min_cluster_size": 5,  "min_samples": 3},
+      {"min_cluster_size": 5,  "min_samples": 5},
+      {"min_cluster_size": 10, "min_samples": 3},
+      {"min_cluster_size": 10, "min_samples": 5},
+      {"min_cluster_size": 15, "min_samples": 5}
+    ],
+    "cluster_selection_method": "eom"
+  },
+  "leiden": {
+    "variants": [
+      {"resolution": 0.25},
+      {"resolution": 0.50},
+      {"resolution": 0.75},
+      {"resolution": 1.00},
+      {"resolution": 1.50},
+      {"resolution": 2.00}
+    ]
+  },
+  "spectral": {
+    "variants": [
+      {"k": 5},
+      {"k": 10},
+      {"k": 15},
+      {"k": 20}
+    ],
+    "n_init": 10,
+    "random_state": 42,
+    "assign_labels": "kmeans"
+  },
+  "agglomerative": {
+    "variants": [
+      {"k": 5,  "linkage": "ward"},
+      {"k": 10, "linkage": "ward"},
+      {"k": 15, "linkage": "ward"},
+      {"k": 20, "linkage": "ward"},
+      {"k": 5,  "linkage": "average"},
+      {"k": 10, "linkage": "average"},
+      {"k": 15, "linkage": "average"},
+      {"k": 5,  "linkage": "complete"},
+      {"k": 10, "linkage": "complete"}
+    ]
+  },
+  "position": {
+    "scale":          10.0,
+    "cross_doc_sim":  0.0
+  },
+  "embedding_metric": {
+    "body":         "euclidean",
+    "neighborhood": "euclidean",
+    "heading":      "euclidean"
+  },
+  "inter_cluster_eval": {
+    "silhouette_threshold":     0.0,
+    "reassign_cap":             25,
+    "redundancy_sim_prefilter": 0.6,
+    "prefilter_min_k":          25,
+    "weights": { "coherence": 0.5, "distinctness": 0.25, "purity": 0.25 }
+  },
+  "intrusion": {
+    "n_members": 4,
+    "n_trials":  5
+  },
+  "extraction": {
+    "knn_k": 10,
+    "pagerank_alpha": 0.85,
+    "lexrank_weight": 0.7,
+    "betweenness_weight": 0.3,
+    "mmr_lambda": 0.7,
+    "divrank_d": 0.85,
+    "top_k": null
+  },
+  "refinement": {
+    "knn_k": 15,
+    "tau_centroid_prefilter": 0.5,
+    "tau_centroid": 0.7,
+    "sep_ratio_min": 1.0,
+    "mod_gain_min": 0.0,
+    "mod_gain_tol": 0.01,
+    "bic_margin": 0.0,
+    "beta_containment": 0.5,
+    "max_merge_rounds": 2,
+    "max_merge_group_size": 4,
+    "reassign_floor": 0.3,
+    "boundary_sil_thresh": 0.0,
+    "coherence_percentile": 25,
+    "min_cluster_size": 5,
+    "mod_drop_tol": 0.05,
+    "collapse_frac": 0.5,
+    "gain_loss_weights": { "w_sim": 1.0, "w_dbi": 0.2, "w_sil": 0.2 },
+    "gmm_min": 6,
+    "split_gain_min": 0.40,
+    "dissolve_cohesion_abs": 0.15,
+    "dissolve_sil_abs": 0.10,
+    "enable_stability": false
+  }
+}

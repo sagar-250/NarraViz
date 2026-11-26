@@ -1,0 +1,17 @@
+User's overall goal: {USER_GOAL}
+
+Card type: {CARD_TYPE}
+Card caption/context: {CAPTION}
+
+Requested icon(s)/visual concept(s) for this card:
+{REQUESTED_ICONS}
+
+Requested text content for this card:
+{REQUESTED_TEXT}
+
+Rubric:
+{RUBRIC_BLOCK}
+
+The image attached below is the rendered card. Evaluate ONLY icon and text
+adherence as described above and respond with the JSON object described in
+your instructions.

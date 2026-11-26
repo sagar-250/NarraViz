@@ -1,0 +1,10 @@
+openai
+pillow
+numpy
+shapely
+scikit-learn
+textstat
+pytesseract
+pydantic
+python-dotenv
+google-genai

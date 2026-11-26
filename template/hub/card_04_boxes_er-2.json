@@ -1,0 +1,292 @@
+[
+  {
+    "box_2d": [
+      72,
+      155,
+      172,
+      866
+    ],
+    "label": "heading: Training and Leadership",
+    "type": "header"
+  },
+  {
+    "box_2d": [
+      29,
+      414,
+      67,
+      586
+    ],
+    "label": "subheading: Hilton's People",
+    "type": "header"
+  },
+  {
+    "box_2d": [
+      178,
+      280,
+      211,
+      744
+    ],
+    "label": "subheading: Empowering autonomy and fostering global leadership",
+    "type": "header"
+  },
+  {
+    "box_2d": [
+      246,
+      153,
+      279,
+      298
+    ],
+    "label": "subheading: Autonomy Culture",
+    "type": "header"
+  },
+  {
+    "box_2d": [
+      246,
+      698,
+      282,
+      830
+    ],
+    "label": "subheading: Silcock's Journey",
+    "type": "header"
+  },
+  {
+    "box_2d": [
+      442,
+      769,
+      477,
+      942
+    ],
+    "label": "subheading: Vaughan's Progression",
+    "type": "header"
+  },
+  {
+    "box_2d": [
+      607,
+      692,
+      644,
+      853
+    ],
+    "label": "subheading: International Training",
+    "type": "header"
+  },
+  {
+    "box_2d": [
+      730,
+      433,
+      762,
+      569
+    ],
+    "label": "subheading: Crisis Commitment",
+    "type": "header"
+  },
+  {
+    "box_2d": [
+      604,
+      145,
+      640,
+      302
+    ],
+    "label": "subheading: Conrad Hilton Roots",
+    "type": "header"
+  },
+  {
+    "box_2d": [
+      439,
+      82,
+      472,
+      215
+    ],
+    "label": "subheading: The Hilton Effect",
+    "type": "header"
+  },
+  {
+    "box_2d": [
+      857,
+      175,
+      899,
+      847
+    ],
+    "label": "subheading: Leadership Grows Through Autonomy and Global Experience",
+    "type": "header"
+  },
+  {
+    "box_2d": [
+      287,
+      153,
+      339,
+      296
+    ],
+    "label": "text: Team members choose how to achieve goals",
+    "type": "text"
+  },
+  {
+    "box_2d": [
+      287,
+      698,
+      342,
+      808
+    ],
+    "label": "text: Banquet waiter to corporate leader",
+    "type": "text"
+  },
+  {
+    "box_2d": [
+      483,
+      769,
+      537,
+      908
+    ],
+    "label": "text: Night auditor to SVP & brand launches",
+    "type": "text"
+  },
+  {
+    "box_2d": [
+      649,
+      692,
+      704,
+      817
+    ],
+    "label": "text: Global experience in leadership roles",
+    "type": "text"
+  },
+  {
+    "box_2d": [
+      765,
+      420,
+      813,
+      581
+    ],
+    "label": "text: Stayed open during Japan & Sri Lanka disasters",
+    "type": "text"
+  },
+  {
+    "box_2d": [
+      646,
+      168,
+      700,
+      300
+    ],
+    "label": "text: Entrepreneurial spirit from early work",
+    "type": "text"
+  },
+  {
+    "box_2d": [
+      480,
+      108,
+      534,
+      215
+    ],
+    "label": "text: External study of Hilton's impact",
+    "type": "text"
+  },
+  {
+    "box_2d": [
+      911,
+      278,
+      938,
+      744
+    ],
+    "label": "text: Hilton's culture enables career progression and resilience in its people.",
+    "type": "text"
+  },
+  {
+    "box_2d": [
+      436,
+      432,
+      526,
+      570
+    ],
+    "label": "text: Hilton LEADERSHIP",
+    "type": "text"
+  },
+  {
+    "box_2d": [
+      368,
+      474,
+      428,
+      529
+    ],
+    "label": "icon: Hilton H logo",
+    "type": "icon"
+  },
+  {
+    "box_2d": [
+      268,
+      322,
+      321,
+      386
+    ],
+    "label": "icon: compass icon",
+    "type": "icon"
+  },
+  {
+    "box_2d": [
+      252,
+      619,
+      338,
+      660
+    ],
+    "label": "icon: ladder icon",
+    "type": "icon"
+  },
+  {
+    "box_2d": [
+      440,
+      692,
+      520,
+      742
+    ],
+    "label": "icon: upward growth arrow icon",
+    "type": "icon"
+  },
+  {
+    "box_2d": [
+      605,
+      606,
+      691,
+      664
+    ],
+    "label": "icon: globe with airplane icon",
+    "type": "icon"
+  },
+  {
+    "box_2d": [
+      646,
+      479,
+      716,
+      521
+    ],
+    "label": "icon: shield with heart icon",
+    "type": "icon"
+  },
+  {
+    "box_2d": [
+      615,
+      335,
+      682,
+      388
+    ],
+    "label": "icon: storefront icon",
+    "type": "icon"
+  },
+  {
+    "box_2d": [
+      440,
+      249,
+      520,
+      296
+    ],
+    "label": "icon: magnifying glass icon",
+    "type": "icon"
+  },
+  {
+    "box_2d": [
+      840,
+      150,
+      944,
+      229
+    ],
+    "label": "icon: globe icon",
+    "type": "icon"
+  }
+]

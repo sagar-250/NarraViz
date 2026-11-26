@@ -1,0 +1,9 @@
+Here is the set of slides/cards and the prompt describing each one, in order:
+
+{PROMPT_LIST}
+
+The images below are attached in the same order, each preceded by a
+"--- Card i ---" label. Match each image to its card type/content block above
+by position (image 1 = first block, image 2 = second block, etc). Evaluate
+the overall set as instructed and respond with the JSON object described in
+your instructions.

@@ -1,0 +1,10 @@
+Card type: {CARD_TYPE}
+Card caption/context: {CAPTION}
+Card text content: {REQUESTED_TEXT}
+
+Rubric:
+{RUBRIC_BLOCK}
+
+The image attached below is the rendered card. Evaluate visual relevance as
+described above, judging every visual element against this card's topic, and
+respond with the JSON object described in your instructions.

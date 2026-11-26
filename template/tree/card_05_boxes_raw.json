@@ -1,0 +1,434 @@
+[
+  {
+    "box_2d": [
+      60,
+      98,
+      120,
+      839
+    ],
+    "label": "heading: Hilton's Employee Development & Innovations"
+  },
+  {
+    "box_2d": [
+      33,
+      98,
+      52,
+      333
+    ],
+    "label": "subheading: PEOPLE, PROCESS, AND PRODUCT"
+  },
+  {
+    "box_2d": [
+      131,
+      98,
+      156,
+      420
+    ],
+    "label": "subheading: A legacy of operational firsts and career growth"
+  },
+  {
+    "box_2d": [
+      818,
+      185,
+      869,
+      735
+    ],
+    "label": "subheading: Innovation Drives People and Experience"
+  },
+  {
+    "box_2d": [
+      881,
+      187,
+      945,
+      570
+    ],
+    "label": "text: Hilton's operational firsts and people-focused culture fuel industry leadership and guest satisfaction."
+  },
+  {
+    "box_2d": [
+      28,
+      21,
+      112,
+      79
+    ],
+    "label": "icon: 05"
+  },
+  {
+    "box_2d": [
+      811,
+      42,
+      944,
+      156
+    ],
+    "label": "icon: Hilton logo"
+  },
+  {
+    "box_2d": [
+      343,
+      139,
+      353,
+      861
+    ],
+    "label": "graph: timeline arrow"
+  },
+  {
+    "box_2d": [
+      175,
+      108,
+      444,
+      283
+    ],
+    "label": "step: 1925 node"
+  },
+  {
+    "box_2d": [
+      175,
+      145,
+      330,
+      245
+    ],
+    "label": "icon: Heat-Avoiding Design icon"
+  },
+  {
+    "box_2d": [
+      366,
+      108,
+      392,
+      283
+    ],
+    "label": "subheading: 1925: Heat-Avoiding Design"
+  },
+  {
+    "box_2d": [
+      397,
+      139,
+      444,
+      251
+    ],
+    "label": "text: First hotel with no rooms facing west"
+  },
+  {
+    "box_2d": [
+      175,
+      378,
+      444,
+      546
+    ],
+    "label": "step: 1930 node"
+  },
+  {
+    "box_2d": [
+      175,
+      412,
+      330,
+      512
+    ],
+    "label": "icon: Room Service Debut icon"
+  },
+  {
+    "box_2d": [
+      366,
+      378,
+      392,
+      546
+    ],
+    "label": "subheading: 1930: Room Service Debut"
+  },
+  {
+    "box_2d": [
+      397,
+      392,
+      444,
+      532
+    ],
+    "label": "text: Room service introduced at Waldorf Astoria"
+  },
+  {
+    "box_2d": [
+      175,
+      632,
+      444,
+      821
+    ],
+    "label": "step: 1947 node"
+  },
+  {
+    "box_2d": [
+      175,
+      683,
+      330,
+      783
+    ],
+    "label": "icon: In-Room Television First icon"
+  },
+  {
+    "box_2d": [
+      366,
+      632,
+      392,
+      821
+    ],
+    "label": "subheading: 1947: In-Room Television First"
+  },
+  {
+    "box_2d": [
+      397,
+      683,
+      444,
+      786
+    ],
+    "label": "text: First hotel to install guest room TVs"
+  },
+  {
+    "box_2d": [
+      518,
+      58,
+      761,
+      156
+    ],
+    "label": "step: Energy Savings node"
+  },
+  {
+    "box_2d": [
+      518,
+      75,
+      625,
+      140
+    ],
+    "label": "icon: Energy Savings Leadership icon"
+  },
+  {
+    "box_2d": [
+      634,
+      58,
+      688,
+      156
+    ],
+    "label": "subheading: Energy Savings Leadership"
+  },
+  {
+    "box_2d": [
+      694,
+      65,
+      761,
+      152
+    ],
+    "label": "text: Mo Khan cut $100,000/month in electric bills"
+  },
+  {
+    "box_2d": [
+      518,
+      205,
+      739,
+      286
+    ],
+    "label": "step: Autonomy Culture node"
+  },
+  {
+    "box_2d": [
+      518,
+      213,
+      625,
+      278
+    ],
+    "label": "icon: Autonomy Culture icon"
+  },
+  {
+    "box_2d": [
+      634,
+      212,
+      688,
+      278
+    ],
+    "label": "subheading: Autonomy Culture"
+  },
+  {
+    "box_2d": [
+      694,
+      205,
+      739,
+      286
+    ],
+    "label": "text: Team flexibility in meeting goals"
+  },
+  {
+    "box_2d": [
+      518,
+      321,
+      739,
+      430
+    ],
+    "label": "step: International Training node"
+  },
+  {
+    "box_2d": [
+      518,
+      342,
+      625,
+      408
+    ],
+    "label": "icon: International Training Roles icon"
+  },
+  {
+    "box_2d": [
+      634,
+      334,
+      688,
+      419
+    ],
+    "label": "subheading: International Training Roles"
+  },
+  {
+    "box_2d": [
+      694,
+      321,
+      739,
+      430
+    ],
+    "label": "text: Training on reservation and pricing systems"
+  },
+  {
+    "box_2d": [
+      518,
+      449,
+      764,
+      592
+    ],
+    "label": "step: Career Progression node"
+  },
+  {
+    "box_2d": [
+      518,
+      489,
+      625,
+      555
+    ],
+    "label": "icon: Career Progression Stories icon"
+  },
+  {
+    "box_2d": [
+      634,
+      465,
+      688,
+      578
+    ],
+    "label": "subheading: Career Progression Stories"
+  },
+  {
+    "box_2d": [
+      694,
+      449,
+      764,
+      592
+    ],
+    "label": "text: Vaughan: night auditor to SVP; Jacques D'Rovencourt: assistant manager to GM"
+  },
+  {
+    "box_2d": [
+      518,
+      601,
+      764,
+      701
+    ],
+    "label": "step: Hilton Honors App node"
+  },
+  {
+    "box_2d": [
+      518,
+      617,
+      625,
+      683
+    ],
+    "label": "icon: Hilton Honors App icon"
+  },
+  {
+    "box_2d": [
+      634,
+      601,
+      688,
+      690
+    ],
+    "label": "subheading: Hilton Honors App"
+  },
+  {
+    "box_2d": [
+      694,
+      606,
+      764,
+      701
+    ],
+    "label": "text: Book, select rooms, Digital Key, check out"
+  },
+  {
+    "box_2d": [
+      518,
+      716,
+      739,
+      814
+    ],
+    "label": "step: Crisis Commitment node"
+  },
+  {
+    "box_2d": [
+      518,
+      732,
+      625,
+      798
+    ],
+    "label": "icon: Crisis Commitment icon"
+  },
+  {
+    "box_2d": [
+      634,
+      716,
+      688,
+      804
+    ],
+    "label": "subheading: Crisis Commitment"
+  },
+  {
+    "box_2d": [
+      694,
+      716,
+      739,
+      814
+    ],
+    "label": "text: Team resilience in Japan and Colombo"
+  },
+  {
+    "box_2d": [
+      518,
+      832,
+      739,
+      925
+    ],
+    "label": "step: Free Breakfast node"
+  },
+  {
+    "box_2d": [
+      518,
+      841,
+      625,
+      915
+    ],
+    "label": "icon: Free Breakfast at Hampton icon"
+  },
+  {
+    "box_2d": [
+      634,
+      832,
+      688,
+      925
+    ],
+    "label": "subheading: Free Breakfast at Hampton"
+  },
+  {
+    "box_2d": [
+      694,
+      838,
+      739,
+      922
+    ],
+    "label": "text: 90%+ guests use free breakfast"
+  }
+]

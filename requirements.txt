@@ -1,0 +1,41 @@
+# Core (used by geometry/compositing/rendering/charts across all templates)
+Pillow
+matplotlib
+numpy
+
+# llm_client.py (pick_background.py + all fill_*_content.py go through this) and
+# the end-to-end orchestrators, which read infographic_pipeline/.env via dotenv
+openai
+python-dotenv
+
+# Diffusion icon/background generation -- the GPU-bound path.
+# generate_icons_04_schnell.py is the CUDA icon generator meant for this box
+# (generate_icons_mflux.py is the Mac/MLX-only equivalent, not usable here -- skip it).
+# NOTE: diffusers is left unpinned for the FLUX.1-schnell path (needs >=0.31),
+# but the FLUX.2-klein path (standalone_gated_klein_icons.py) needs EXACTLY
+# diffusers==0.39.0 -- pin it by hand on a box that runs Klein.
+torch
+diffusers
+transformers          # text encoders: T5 (FLUX.1-schnell), Qwen3 (FLUX.2-klein)
+accelerate
+safetensors
+sentencepiece
+protobuf
+
+# --- infographic_pipeline (clustering, extraction, design, eval) ---
+pandas
+scipy
+scikit-learn
+umap-learn
+hdbscan
+networkx
+python-igraph
+leidenalg
+beautifulsoup4
+tiktoken
+tenacity
+pydantic
+shapely
+textstat
+pytesseract          # eval_suite OCR checks (also needs the tesseract binary)
+google-genai         # optional: Gemini-judged eval scripts

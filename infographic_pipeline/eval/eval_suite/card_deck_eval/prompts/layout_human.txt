@@ -1,0 +1,14 @@
+User's overall goal: {USER_GOAL}
+
+Card type: {CARD_TYPE}
+Card caption/context: {CAPTION}
+
+Requested layout for this card:
+{REQUESTED_LAYOUT}
+
+Rubric:
+{RUBRIC_BLOCK}
+
+The image attached below is the rendered card. Evaluate ONLY layout adherence
+as described above and respond with the JSON object described in your
+instructions.

@@ -1,0 +1,13 @@
+User's overall goal: {USER_GOAL}
+Number of cards in this deck: {NUM_CARDS}
+
+Cards in this deck (type and content, in deck order):
+{CARD_PAIRS}
+
+Rubric:
+{RUBRIC_BLOCK}
+
+The images below are attached in deck order, each preceded by a "--- Card i ---"
+label and that card's caption. Evaluate style consistency across the full
+deck as described above and respond with the JSON object described in your
+instructions.
