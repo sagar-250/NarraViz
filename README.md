@@ -13,6 +13,20 @@ Both modes share the same front half (clustering and fact extraction) and are sc
 
 ---
 
+## Demo video
+
+[![NarraViz demo video: documents in, infographic deck out](docs/media/demo_poster.jpg)](docs/media/narraviz_demo.mp4)
+
+**[▶ Watch the 2:45 demo](docs/media/narraviz_demo.mp4)**. It covers:
+
+1. **Documents → deck.** Ten Hilton documents are uploaded. The video then shows each stage on the real run: VLM captioning and section-aware chunking (171 chunks); embeddings, UMAP and HDBSCAN (13 topic clusters); card planning with the quality-aware cluster gate; grounded fact extraction (42 facts, each linked to its source chunk); and rendering of the hero cover plus five cards.
+2. **Hero ↔ cards navigation.** Each topic on the hero cover glows on hover and zooms into its card on click. Clicking the empty space around a card zooms back out to the cover.
+3. **Lightweight deck, live editing.** Icons, text and charts are separate layers. An icon is regenerated from a new prompt ("globe with cash") and replaced in place, and a heading is edited inline.
+
+In the video the GPT-image-2 mode is labelled *Normal infographic generation*. The interactive editor shown in the video is not in this repository yet (see [Roadmap](#roadmap)), and its icon regeneration is simulated with already-generated FLUX icons.
+
+---
+
 ## Samples
 
 The same Hilton travel-demand source set, rendered by each mode (1536×1024).

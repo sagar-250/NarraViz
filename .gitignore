@@ -64,3 +64,6 @@ data/
 
 # Microsoft-proprietary fonts -- supply your own copy (see README)
 fonts/Arial-*.ttf
+
+# browser-automation screenshots
+.playwright-mcp/
